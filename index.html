@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmacia · AS Vigo</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0f1a;
+    --surface: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --text: #e2eaf4;
+    --muted: #6b8299;
+    --c1: #2a9d8f;
+    --c2: #e76f51;
+    --c3: #9b72cf;
+    --c4: #f0a500;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+  }
+
+  /* Blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  .b1 { width: 500px; height: 500px; background: var(--c1); top: -100px; left: -100px; animation-duration: 22s; }
+  .b2 { width: 400px; height: 400px; background: var(--c2); bottom: -80px; right: -80px; animation-duration: 18s; animation-delay: -6s; }
+  .b3 { width: 300px; height: 300px; background: var(--c3); top: 40%; left: 40%; animation-duration: 26s; animation-delay: -10s; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(40px, 30px) scale(1.08); }
+  }
+
+  /* Layout */
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    gap: 48px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+  }
+
+  .title {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 680px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 24px 24px 0 0;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card:active { transform: translateY(-2px); }
+
+  /* Per-card accent */
+  .card-1::before { background: var(--c1); }
+  .card-1:hover { box-shadow: 0 12px 40px rgba(42,157,143,0.2); border-color: rgba(42,157,143,0.3); }
+
+  .card-2::before { background: var(--c2); }
+  .card-2:hover { box-shadow: 0 12px 40px rgba(231,111,81,0.2); border-color: rgba(231,111,81,0.3); }
+
+  .card-3::before { background: var(--c3); }
+  .card-3:hover { box-shadow: 0 12px 40px rgba(155,114,207,0.2); border-color: rgba(155,114,207,0.3); }
+
+  .card-4::before { background: var(--c4); }
+  .card-4:hover { box-shadow: 0 12px 40px rgba(240,165,0,0.2); border-color: rgba(240,165,0,0.3); }
+
+  /* Icon */
+  .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-1 .icon { background: rgba(42,157,143,0.15); }
+  .card-2 .icon { background: rgba(231,111,81,0.15); }
+  .card-3 .icon { background: rgba(155,114,207,0.15); }
+  .card-4 .icon { background: rgba(240,165,0,0.15); }
+
+  .icon svg { width: 26px; height: 26px; }
+
+  /* Card text */
+  .card-label {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 4px;
+  }
+
+  .arrow {
+    align-self: flex-end;
+    color: var(--muted);
+    font-size: 18px;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .card:hover .arrow { transform: translate(3px, -3px); }
+  .card-1:hover .arrow { color: var(--c1); }
+  .card-2:hover .arrow { color: var(--c2); }
+  .card-3:hover .arrow { color: var(--c3); }
+  .card-4:hover .arrow { color: var(--c4); }
+
+  /* Footer */
+  footer {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .card { padding: 22px 20px; border-radius: 20px; }
+    .page { padding: 32px 16px; gap: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="b1 blob"></div>
+<div class="b2 blob"></div>
+<div class="b3 blob"></div>
+
+<div class="page">
+
+  <header>
+    <div class="title">Herramientas de Farmacia</div>
+    <div class="subtitle">AS Vigo · Farmacia Hospitalaria</div>
+  </header>
+
+  <div class="grid">
+
+    <!-- Inventario Pyxis -->
+    <a class="card card-1" href="https://lom-pharma-v.github.io/Inventario-Pyxis/" target="_blank">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2a9d8f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="M9 3v18M3 9h6M3 15h6"/>
+          <path d="M13 8h5M13 12h5M13 16h3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-label">Inventario Pyxis</div>
+        <div class="card-desc">Stock por unidad y dispositivo</div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <!-- Calculadora Nutricional -->
+    <a class="card card-2" href="https://lom-pharma-v.github.io/Calculadora-nutricional/" target="_blank">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e76f51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- IV bag -->
+          <path d="M12 3v2"/>
+          <path d="M9 5h6"/>
+          <rect x="8" y="5" width="8" height="10" rx="4"/>
+          <path d="M12 15v2"/>
+          <path d="M10 17h4"/>
+          <path d="M12 19v2"/>
+          <!-- drop -->
+          <path d="M12 21 q1 1.5 0 3 q-1-1.5 0-3" fill="#e76f51" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-label">Calculadora Nutricional</div>
+        <div class="card-desc">Harris-Benedict, NP, balance nitrogenado</div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <!-- Intercambio Terapéutico -->
+    <a class="card card-3" href="https://lom-pharma-v.github.io/Intercambio-terap-utico-AS-Vigo/" target="_blank">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9b72cf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8h16M4 8l3-3M4 8l3 3"/>
+          <path d="M20 16H4M20 16l-3-3M20 16l-3 3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-label">Intercambio Terapéutico</div>
+        <div class="card-desc">Equivalencias y sustituciones AS Vigo</div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+    <!-- Intercambio Tópicos -->
+    <a class="card card-4" href="https://lom-pharma-v.github.io/Intercambio-medicamentos-topicos/" target="_blank">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f0a500" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- tube -->
+          <rect x="7" y="4" width="6" height="13" rx="2"/>
+          <path d="M10 17v3"/>
+          <path d="M8 20h4"/>
+          <!-- cream squiggle -->
+          <path d="M13 10 q3 0 3 3 q0 2-2 2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-label">Tópicos Dermatológicos</div>
+        <div class="card-desc">Intercambio medicamentos tópicos</div>
+      </div>
+      <div class="arrow">↗</div>
+    </a>
+
+  </div>
+
+  <footer>Farmacia Hospitalaria · AS Vigo · SERGAS</footer>
+
+</div>
+
+</body>
+</html>
